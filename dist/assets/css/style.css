@@ -517,10 +517,10 @@ button.day[aria-pressed="true"] { background: var(--tomate); color: var(--weiss)
 
 /* Schlussblöcke */
 .newsletter, .cta-band { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.75rem, 4vw, 3.5rem); }
-.newsletter { --farbe: var(--dotter); --ink: var(--tinte); --ink-soft: #2e3160; --plush: var(--tomate); color: var(--tinte); }
+.newsletter { --farbe: var(--dotter); --ink: var(--tinte); --ink-soft: #2e3160; --plush: var(--kobalt); color: var(--tinte); }
 .newsletter .button-primary { --kissen: var(--kobalt); }
 .newsletter .button-ghost { color: var(--tinte); }
-.cta-band { --farbe: var(--tomate); --ink: var(--weiss); --plush: var(--dotter); --accent: var(--weiss); color: var(--weiss); }
+.cta-band { --farbe: var(--tomate); --ink: var(--weiss); --plush: #ffd970; --accent: var(--weiss); color: var(--weiss); }
 .newsletter h2, .cta-band h2 { font-size: var(--step-3); margin-bottom: var(--space-s); }
 .newsletter p, .cta-band p { max-width: 50ch; }
 .newsletter-form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: var(--space-s); }
