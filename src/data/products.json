@@ -9,9 +9,9 @@
     "badge": "Neu aus dem Ofen",
     "stock": 9,
     "story": "Der Becher, mit dem alles angefangen hat. Innen die matte Hafermilch-Glasur, außen der nackte Ton, damit man sieht, woraus er ist.",
-    "ink": "kobalt",
     "form": "kreis",
-    "alt": "Henkelloser Becher aus unglasiertem Ton mit heller Glasur innen"
+    "alt": "Henkelloser Becher aus unglasiertem Ton mit heller Glasur innen",
+    "druck": "hell"
   },
   {
     "id": "espresso-kiesel",
@@ -22,9 +22,9 @@
     "price": 24,
     "stock": 14,
     "story": "Klein, schwer, standfest. Die Wandung läuft nach oben dünn aus, damit der Rand nicht klobig auf der Lippe liegt.",
-    "ink": "rosa",
     "form": "halb",
-    "alt": "Kleine, breite Espressotasse in Bernstein mit winzigem Henkel"
+    "alt": "Kleine, breite Espressotasse in Bernstein mit winzigem Henkel",
+    "druck": "raster"
   },
   {
     "id": "becher-kanal",
@@ -35,9 +35,9 @@
     "price": 36,
     "stock": 6,
     "story": "Unsere blaugraue Kanalglasur bricht an den Kanten auf und lässt den Scherben durchscheinen. Jeder Becher fällt ein wenig anders aus.",
-    "ink": "dotter",
     "form": "treppe",
-    "alt": "Blaugrauer Henkelbecher, an den Drehrillen scheint der Ton durch"
+    "alt": "Blaugrauer Henkelbecher, an den Drehrillen scheint der Ton durch",
+    "druck": "voll"
   },
   {
     "id": "schale-ufer",
@@ -49,9 +49,9 @@
     "badge": "Lieblingsstück",
     "stock": 7,
     "story": "Groß genug für Porridge, Pasta oder Suppe. Der weit ausgestellte Rand macht sie leichter, als sie aussieht.",
-    "ink": "seladon",
     "form": "kreis",
-    "alt": "Weit ausgestellte Schale, außen Ton, innen hell glasiert"
+    "alt": "Weit ausgestellte Schale, außen Ton, innen hell glasiert",
+    "druck": "hell"
   },
   {
     "id": "schale-tau",
@@ -62,9 +62,9 @@
     "price": 34,
     "stock": 11,
     "story": "Die kleine Schwester der Ufer — für Dips, Oliven, Salz oder das, was beim Kochen übrig bleibt.",
-    "ink": "tomate",
     "form": "bogen",
-    "alt": "Kleine runde Schale in mattem Salbeigrün"
+    "alt": "Kleine runde Schale in mattem Salbeigrün",
+    "druck": "voll"
   },
   {
     "id": "teller-fluss",
@@ -75,9 +75,9 @@
     "price": 42,
     "stock": 8,
     "story": "Flacher Speiseteller mit schmaler Fahne. Stapelbar, spülmaschinenfest, und der Fuß ist so abgedreht, dass er den Tisch nicht zerkratzt.",
-    "ink": "kobalt",
     "form": "halb",
-    "alt": "Flacher heller Teller mit schmaler Tonkante"
+    "alt": "Flacher heller Teller mit schmaler Tonkante",
+    "druck": "raster"
   },
   {
     "id": "platte-tide",
@@ -88,9 +88,9 @@
     "price": 74,
     "stock": 3,
     "story": "Von Hand aufgebaut statt gedreht, deshalb die leicht ovale Form. Für Brot, Käse oder alles, was in die Mitte des Tisches gehört.",
-    "ink": "seladon",
     "form": "viertel",
-    "alt": "Ovale, von Hand geformte Platte in Bernstein"
+    "alt": "Ovale, von Hand geformte Platte in Bernstein",
+    "druck": "hell"
   },
   {
     "id": "vase-welle",
@@ -102,9 +102,9 @@
     "badge": "Unikat",
     "stock": 1,
     "story": "Weiter Bauch, enger Hals: hält auch drei Zweige aufrecht. Die Welle unter der Schulter entsteht beim Hochziehen und bleibt sichtbar.",
-    "ink": "rosa",
     "form": "bogen",
-    "alt": "Bauchige blaugraue Vase mit umlaufender Welle an der Schulter"
+    "alt": "Bauchige blaugraue Vase mit umlaufender Welle an der Schulter",
+    "druck": "voll"
   },
   {
     "id": "krug-aue",
@@ -115,9 +115,9 @@
     "price": 72,
     "stock": 4,
     "story": "Wasser, Wein oder Wiesenblumen. Der Ausguss ist von Hand gezogen und tropft nicht — daran haben wir zwei Ofenrunden gearbeitet.",
-    "ink": "tomate",
     "form": "kreis",
-    "alt": "Salbeigrüner Krug mit gezogenem Ausguss und Henkel"
+    "alt": "Salbeigrüner Krug mit gezogenem Ausguss und Henkel",
+    "druck": "raster"
   },
   {
     "id": "karaffe-abend",
@@ -128,8 +128,8 @@
     "price": 86,
     "stock": 2,
     "story": "Hoher, schmaler Hals, breiter Stand. Steht abends auf dem Tisch und morgens im Kühlschrank, ohne umzukippen.",
-    "ink": "kobalt",
     "form": "treppe",
-    "alt": "Terrakottafarbene Karaffe mit schlankem Hals"
+    "alt": "Terrakottafarbene Karaffe mit schlankem Hals",
+    "druck": "hell"
   }
 ]

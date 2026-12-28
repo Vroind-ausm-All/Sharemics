@@ -146,7 +146,7 @@
   const cartTrap = cartDrawer ? createTrap(cartDrawer) : null;
 
   const thumb = (line) =>
-    `<div class="cart-thumb ink-${line.ink ?? "rosa"}"><img src="${asset(`assets/img/produkte/${line.id}.webp`)}" alt=""></div>`;
+    `<div class="cart-thumb bereich-shop"><img src="${asset(`assets/img/produkte/${line.id}.webp`)}" alt=""></div>`;
 
   function cartCount() {
     return cart.reduce((sum, line) => sum + line.qty, 0);
@@ -237,10 +237,10 @@
   document.addEventListener("click", (event) => {
     const add = event.target.closest(".add-to-cart");
     if (!add) return;
-    const { id, name, price, ink } = add.dataset;
+    const { id, name, price } = add.dataset;
     const line = cart.find((item) => item.id === id);
     if (line) line.qty += 1;
-    else cart.push({ id, name, price: Number(price), ink, qty: 1 });
+    else cart.push({ id, name, price: Number(price), qty: 1 });
     renderCart();
     cartButton?.classList.add("is-bumped");
     setTimeout(() => cartButton?.classList.remove("is-bumped"), 420);
@@ -374,7 +374,7 @@
       if (!panel) return;
       if (!selected) {
         panel.innerHTML = sorted.length
-          ? `<div class="slot"><h3>Such dir ein Wochenende aus.</h3><p>Gelbe Tage haben noch freie Plätze. Nach dem Antippen stehen hier Kurszeit, Level und Preis.</p></div>`
+          ? `<div class="slot"><h3>Such dir ein Wochenende aus.</h3><p>Blaue Tage haben noch freie Plätze. Nach dem Antippen stehen hier Kurszeit, Level und Preis.</p></div>`
           : `<div class="slot"><h3>Neue Termine sind in Arbeit.</h3><p>Schreib uns kurz, dann melden wir uns, sobald der nächste Kurs feststeht.</p></div>`;
         return;
       }

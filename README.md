@@ -69,37 +69,35 @@ Verfügbare Platzhalter im Seiteninhalt: `{{ productsAll }}`,
 Produkte, Kurstermine und Journalbeiträge stehen in `src/data/*.json`. Vergangene
 Kurstermine blendet der Kalender selbst aus.
 
-## Gestaltung: der Stempelkasten
+## Bildsprache: Von Shari. Von Hand.
 
-Drei Sprachen treffen in jeder Überschrift aufeinander, der Lauftext bleibt ruhig.
+Das vollständige Regelblatt mit Fotoanleitung ist `intern/bildsprache.html`
+(Quelle: `src/pages/bildsprache.html`). Seiten mit `"intern": true` landen nie in `dist/`.
 
-| Sprache | Wofür | Wo im CSS |
-| --- | --- | --- |
-| **Handdruck** | Bevan, Farbabrieb, unruhige Kanten, Zweifarbdruck, Zierborten | `.print`, `.ink-*`, `[data-ornament]` |
-| **Baukasten** | Klötze und Grundformen, die sich zu Wörtern und Gefäßen fügen | `.setzkasten`, `.block`, `.form-*` |
-| **Plüsch** | Chango mit Flor, Licht und Schatten; Knöpfe wie Kissen | `.plush`, `.button-primary` |
+1. **Der Druck führt:** `.druck-voll`, `.druck-raster`, `.druck-hell`.
+2. **Jeder Bereich hat eine Farbe und eine Borte.** `.bereich-*` setzt beides:
 
-**Plüschwort setzen.** In `h1` und `h2` wird `~Wort~` zum Plüschwort, der Rest wird
-gestempelt: `<h2 class="h-section">Weniger, aber ~gut.~</h2>`. Ein Plüschwort pro
-Überschrift genügt. Es bleibt echter Text, der Flor entsteht über SVG-Filter in
-`src/layouts/base.html` (`plueschS`, `plueschM`, `plueschL` für kleine bis große Grade).
+   | Bereich | Farbe | Borte |
+   | --- | --- | --- |
+   | shop | Tomate | Palmette |
+   | werkstatt | Seladon | Mäander |
+   | kurse | Kobalt | laufende Welle |
+   | journal | Dotter | Stufenwelle |
+   | kontakt | Rosa | keine |
 
-**Setzkasten.** Die Buchstaben, Fotos und Stücke der Startseite stehen als `HERO`
-in `build.mjs`. Antippen wechselt einen Buchstaben zwischen Stempel und Plüsch.
+   Der Bereich folgt aus `nav`; `"bereich"` im meta-Block überschreibt ihn.
+3. **Rosa und Plüsch gehören Shari:** ein Wort je Überschrift (`~Wort~`), der wichtigste
+   Knopf, das Maskottchen.
+4. **Das Maskottchen** (`{{ maskottchen }}`) steht einmal pro Seite.
+5. **Echte Farben hat nur, was man kaufen kann.** Werkstattfotos druckt `tools/drucke.sh`
+   aus `bilder-original/` in Tinte plus Bereichsfarbe. Von Menschen nur Hände.
+6. **Die Töpfermarke** (`{{ marke }}`) sitzt auf jedem Produktbild.
 
-**Farben.** Kobalt, Tomate, Dotter, Rosa, Seladon und Tinte. Papier und Schrift
-wechseln im Dunkelmodus, die Druckfarben bleiben gleich. `--grund` steuert, wie viel
-Papier durch den Abrieb scheint: 0 bei Motiven, 0.86 hinter Text.
+**Neues Stück:** Freisteller als `src/assets/img/produkte/<id>.webp` ablegen, Eintrag in
+`products.json` mit `druck` (voll, raster, hell), `form` und `alt`.
 
-**Bilder.** Stücke sind farbige Freisteller (`img/produkte/<id>.webp`), alles aus der
-Werkstatt ist Zweifarbdruck (`img/druck/`). Die Farbfassungen liegen in
-`bilder-original/`. Ein neues Produkt braucht einen Freisteller mit seiner `id` als
-Dateinamen sowie `ink`, `form` und `alt` in `products.json`.
-
-**Zierborten.** `tools/ornaments.py` zeichnet die vier Vorlagen als nahtlose Kacheln.
-
-**Schriften** liegen im Projekt (`src/assets/fonts/`, SIL Open Font License). Es wird
-nichts von Google oder anderen Servern geladen.
+**Schriften** liegen in `src/assets/fonts/` (SIL Open Font License), nichts lädt von
+fremden Servern.
 
 ## Formulare ohne Server
 
@@ -132,7 +130,8 @@ Animationen halten sich an `prefers-reduced-motion`.
       Open-Graph-URLs und `sitemap.xml`.
 - [ ] Produktpreise, Bestände und Kurstermine prüfen.
 - [ ] KI-Beispielbilder durch Fotos der echten Stücke ersetzen, bevor verkauft wird.
-- [ ] Die drei Kundenstimmen in `site.json` durch echte, belegbare ersetzen oder löschen.
+- [ ] Sharis Geschichte auf `werkstatt.html` ergänzen; Zahlen und Anekdoten in Werkstatt
+      und Journal sind Beispieltexte und müssen stimmen.
 - [ ] Hosting mit deutschem Serverstandort wählen und einen
       Auftragsverarbeitungsvertrag abschließen.
 

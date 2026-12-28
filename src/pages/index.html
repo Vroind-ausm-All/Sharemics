@@ -1,132 +1,115 @@
 <!-- meta
 {
-  "title": "Handgemachte Keramik & Töpferkurse in Leipzig",
+  "title": "Keramik von Shari, von Hand gedreht",
   "slug": "index",
   "nav": "",
   "priority": 1.0,
-  "description": "Sharemics dreht Gebrauchskeramik in kleinen Serien und gibt Wochenendkurse an der Töpferscheibe in Leipzig-Plagwitz. Becher, Schalen, Teller und Vasen aus Steinzeug."
+  "description": "Sharemics ist die Keramik von Shari: handgedrehte Einzelstücke und kleine Serien aus Steinzeug, dazu Wochenendkurse an der Töpferscheibe in Leipzig-Plagwitz."
 }
 -->
 <section class="hero">
   <div class="shell">
-    <h1 class="visually-hidden">Ton, Zeit und gute Hände: Keramik und Töpferkurse aus Leipzig-Plagwitz</h1>
-    <div class="setzkasten" id="setzkasten" aria-hidden="true">
+    <h1 class="visually-hidden">Ton, Zeit, Hände: Keramik von Shari, von Hand gedreht in Leipzig</h1>
+    <div class="setzkasten" id="setzkasten">
       {{ heroTiles }}
     </div>
     <div class="hero-text">
-      <p class="lede">
-        Handgedrehtes Steinzeug für jeden Tag, in kleinen Serien aus einer alten
-        Schlosserei in Leipzig. Am Wochenende gehören die Scheiben dir.
-      </p>
+      <p class="lede"><strong>Von Shari. Von Hand.</strong> Mehr als Ton, Zeit und zwei Hände braucht es nicht für ein Stück, das bleibt.</p>
       <div class="button-row">
-        <a class="button button-primary" href="shop.html">Keramik entdecken</a>
-        <a class="button button-ghost" href="kurse.html">Wochenendkurs buchen</a>
+        <a class="button button-primary" href="shop.html">Stücke ansehen</a>
+        <a class="button button-ghost" href="#entstehung">So entsteht eins</a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="ornament-band ornament-gross" data-ornament="anthemion" aria-hidden="true"></div>
+<section class="bereich-werkstatt" id="entstehung">
+  <div class="ornament-band ornament-gross" data-ornament aria-hidden="true"></div>
+  <div class="section bahn">
+    <div class="shell">
+      <div class="material">
+        <div class="druckbild">
+          <img src="assets/img/druck/werkstatt-glasur.webp" alt="Nahaufnahme einer Becherwand: Drehrillen, Daumenabdruck und die unregelmäßige Glasurkante" width="900" height="900" loading="lazy">
+        </div>
+        <div>
+          <h2 class="h-section">Fass mal ~an.~</h2>
+          <p class="lede">
+            Ein Daumenabdruck in der Wand. Eine Rille, die man mit der Kuppe fühlt. Eine
+            Glasur, die am Rand dünner läuft. Daran merkst du, dass ein Mensch dieses
+            Stück gemacht hat.
+          </p>
+          <div class="button-row"><a class="button button-primary" href="werkstatt.html">Shari kennenlernen</a></div>
+        </div>
+      </div>
+      <h2 class="h-section" style="margin-block:var(--space-2xl) var(--space-l)">Fünf Wochen bis zum ~Becher.~</h2>
+      <ol class="process-list">
+        {{ processSteps }}
+      </ol>
+    </div>
+  </div>
+</section>
 
-<section class="section">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section">Lieblings~stücke~</h2>
-      <div>
-        <p>In kleinen Chargen gedreht, getaucht und zweimal gebrannt. Was weg ist, kommt vielleicht ähnlich zurück, aber nie ganz gleich.</p>
-        <p class="button-row"><a class="button button-ghost button-sm" href="shop.html">Alle Stücke ansehen</a></p>
+<section class="bereich-shop">
+  <div class="ornament-band ornament-gross" data-ornament aria-hidden="true"></div>
+  <div class="section">
+    <div class="shell">
+      <div class="section-head">
+        <h2 class="h-section">Und jetzt nimm eins ~mit.~</h2>
+        <div>
+          <p>Jedes Stück gibt es so nur einmal oder in einer kleinen Serie. Was weg ist, kommt nie ganz gleich zurück.</p>
+          <p class="button-row"><a class="button button-primary button-sm" href="shop.html">Alle Stücke ansehen</a></p>
+        </div>
+      </div>
+      <div class="grid-4 product-grid">
+        {{ productsFeatured }}
       </div>
     </div>
-    <div class="grid-4 product-grid">
-      {{ productsFeatured }}
-    </div>
   </div>
 </section>
 
-<section class="section bahn ink-kobalt">
-  <div class="shell material">
-    <div class="druckbild">
-      <img src="assets/img/druck/glasur.webp" alt="Nahaufnahme einer Becherwand: Drehrillen, Daumenabdruck und die unregelmäßige Glasurkante" width="900" height="900" loading="lazy">
-    </div>
-    <div>
-      <h2 class="h-section">Ton darf nach ~Ton~ aussehen.</h2>
-      <p>
-        Ein Fingerabdruck an der Wandung, eine Glasur, die am Rand dünner läuft, eine
-        Drehrille, die man mit der Kuppe fühlt: Das putzen wir nicht weg. Fünf Glasuren
-        mischen wir selbst, mehr braucht es nicht.
-      </p>
-      <ul class="glasuren">
-        <li><span style="--g:#efe4cf"></span>Hafer&shy;milch</li>
-        <li><span style="--g:#7d8797"></span>Ofen&shy;rohr</li>
-        <li><span style="--g:#c98d4f"></span>Sand&shy;braun</li>
-        <li><span style="--g:#94ab82"></span>Kanal&shy;grün</li>
-        <li><span style="--g:#e2653a"></span>Morgen&shy;rot</li>
-      </ul>
-      <div class="button-row"><a class="button button-primary" href="werkstatt.html">In die Werkstatt schauen</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section">Hände in den Ton. ~Kopf~ aus.</h2>
-      <div>
-        <p>Sechs Plätze, kein Vorwissen nötig. Ton, Werkzeug, Schürze, Glasur und beide Brände sind immer dabei.</p>
-        <p class="button-row"><a class="button button-primary button-sm" href="kurse.html">Freies Wochenende finden</a></p>
+<section class="bereich-kurse">
+  <div class="ornament-band ornament-gross" data-ornament aria-hidden="true"></div>
+  <div class="section bahn">
+    <div class="shell">
+      <div class="section-head">
+        <h2 class="h-section">Oder dreh dir ~selbst~ eins.</h2>
+        <div>
+          <p>Sechs Plätze, kein Vorwissen nötig. Ton, Werkzeug, Schürze, Glasur und beide Brände sind dabei.</p>
+          <p class="button-row"><a class="button button-primary button-sm" href="kurse.html">Freies Wochenende finden</a></p>
+        </div>
+      </div>
+      <div class="druckbild kurs-bild">
+        <img src="assets/img/druck/kurse-bank.webp" alt="Sieben frisch gedrehte Becher auf einer langen Werkbank, zwei Hände stellen den letzten dazu" width="1400" height="787" loading="lazy">
+      </div>
+      <div class="grid-4 kurse-grid">
+        {{ courseCards }}
       </div>
     </div>
-    <div class="druckbild kurs-bild">
-      <img src="assets/img/druck/journal-samstag.webp" alt="Sechs Menschen sitzen nebeneinander an Töpferscheiben, von hinten gesehen" width="1400" height="600" loading="lazy">
-    </div>
-    <div class="grid-4 kurse-grid">
-      {{ courseCards }}
-    </div>
   </div>
 </section>
 
-<div class="ornament-band ornament-gross" data-ornament="wave-scroll" aria-hidden="true" style="--ornament-farbe:var(--tomate)"></div>
-
-<section class="section">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section">~Vier~ ruhige Schritte.</h2>
-      <p>Vom ersten Zentrieren bis zum fertigen Becher vergehen rund fünf Wochen. Die meiste Zeit davon wartet der Ton einfach.</p>
-    </div>
-    <ol class="process-list">
-      {{ processSteps }}
-    </ol>
-  </div>
-</section>
-
-<section class="section bahn ink-rosa">
-  <div class="shell">
-    <h2 class="h-section" style="margin-bottom:var(--space-l)">Schön, wenn es ~bleibt.~</h2>
-    <div class="grid-3 stimmen">
-      {{ testimonials }}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="shell">
-    <div class="section-head">
-      <h2 class="h-section">~Notizen~ aus der Schlosserei.</h2>
-      <div>
-        <p>Was wir ausprobieren, was schiefgeht und was nach dem Öffnen des Ofens übrig bleibt.</p>
-        <p class="button-row"><a class="button button-ghost button-sm" href="journal.html">Alle Beiträge</a></p>
+<section class="bereich-journal">
+  <div class="ornament-band ornament-gross" data-ornament aria-hidden="true"></div>
+  <div class="section">
+    <div class="shell">
+      <div class="section-head">
+        <h2 class="h-section">Was der Ofen ~erzählt.~</h2>
+        <div>
+          <p>Was gelingt, was schiefgeht und was nach dem Öffnen übrig bleibt.</p>
+          <p class="button-row"><a class="button button-ghost button-sm" href="journal.html">Alle Beiträge</a></p>
+        </div>
       </div>
-    </div>
-    <div class="grid-3">
-      {{ journalCards }}
+      <div class="grid-3">
+        {{ journalCards }}
+      </div>
     </div>
   </div>
 </section>
 
 <div class="shell split">
-  <section class="newsletter">
+  <section class="newsletter bereich-journal">
     <h2>~Post~ aus der Werkstatt</h2>
-    <p>Alle sechs Wochen: neue Stücke zuerst, freie Kursplätze und ab und zu ein Blick in den offenen Ofen.</p>
+    <p>Alle sechs Wochen: neue Stücke zuerst, freie Kursplätze und ein Blick in den offenen Ofen.</p>
     <form class="newsletter-form">
       <label class="visually-hidden" for="newsletterHome">E-Mail-Adresse</label>
       <input id="newsletterHome" type="email" required placeholder="deine@adresse.de" autocomplete="email">
@@ -134,11 +117,11 @@
     </form>
     <small>Abmeldung jederzeit. Wir geben deine Adresse nicht weiter.</small>
   </section>
-  <section class="cta-band ink-tomate">
-    <h2>Komm vorbei, wenn die ~Scheiben~ laufen.</h2>
-    <p>Donnerstag und Freitag ab 14 Uhr, samstags ab 11 Uhr. Die Werkstatt steht offen, der Kaffee auch.</p>
+  <section class="cta-band bereich-kontakt">
+    <h2>Sag ~Shari~ Hallo.</h2>
+    <p>Du suchst etwas Bestimmtes, willst ein Stück in die Hand nehmen oder einfach zuschauen? Schreib kurz oder komm vorbei.</p>
     <div class="button-row">
-      <a class="button button-primary" href="kontakt.html">Anfahrt &amp; Kontakt</a>
+      <a class="button button-primary" href="kontakt.html">Kontakt &amp; Anfahrt</a>
     </div>
   </section>
 </div>

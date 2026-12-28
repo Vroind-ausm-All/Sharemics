@@ -45,6 +45,11 @@ async function main() {
     pages.set(file, await readFile(path.join(DIST, file), "utf8"));
   }
 
+  const intern = path.join(ROOT, "intern");
+  for (const file of (await readdir(intern)).filter((f) => f.endsWith(".html"))) {
+    pages.set(file, (await readFile(path.join(intern, file), "utf8")).replaceAll("../dist/", ""));
+  }
+
   const index = pages.get("index.html");
 
   // Ornamente in das Stylesheet einbetten, damit keine Datei mehr fehlen kann.
@@ -140,13 +145,14 @@ document.querySelectorAll("img[data-src]").forEach((img) => { img.src = SHAREMIC
 <html lang="de">
 <head>
 ${head}
-<style>.preview-page[hidden]{display:none}</style>
+<style>.preview-page[hidden]{display:none}.preview-regeln{position:fixed;left:1rem;bottom:1rem;z-index:50;padding:.6rem 1rem;border-radius:999px;background:#1b1e4b;color:#fbf9f4;font-weight:700;text-decoration:none;border:2px solid #fbf9f4}</style>
 </head>
 <body>
 ${header}
 <main id="hauptinhalt">
 ${sections.join("\n\n").replaceAll('src="assets/', 'data-src="assets/')}
 </main>
+<a class="preview-regeln" href="bildsprache.html">Bildregeln</a>
 ${chrome}
 <script>
 ${loader}

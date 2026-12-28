@@ -1,9 +1,9 @@
 {
   "name": "Sharemics",
-  "tagline": "Keramik aus der alten Schlosserei",
+  "tagline": "Von Shari. Von Hand.",
   "domain": "https://sharemics.de",
   "locale": "de-DE",
-  "defaultDescription": "Sharemics dreht handgemachte Gebrauchskeramik in kleinen Serien und gibt am Wochenende Töpferkurse in Leipzig-Plagwitz.",
+  "defaultDescription": "Sharemics ist die Keramik von Shari: handgedrehte Einzelstücke und kleine Serien aus Steinzeug, dazu Wochenendkurse an der Töpferscheibe in Leipzig-Plagwitz.",
   "contact": {
     "street": "Kanalstraße 7",
     "postal": "04229",
@@ -106,23 +106,6 @@
       ]
     ]
   },
-  "testimonials": [
-    {
-      "quote": "Der Becher fühlt sich an, als wäre er schon immer in meiner Küche gewesen.",
-      "author": "Lea",
-      "city": "Leipzig"
-    },
-    {
-      "quote": "Der Kurs war ruhig, unaufgeregt und genau die richtige Mischung aus Anleitung und Ausprobieren.",
-      "author": "Nina",
-      "city": "Halle"
-    },
-    {
-      "quote": "Keine zwei Schalen sind gleich — zusammen sehen sie dadurch erst richtig gut aus.",
-      "author": "Paul",
-      "city": "Berlin"
-    }
-  ],
   "process": [
     {
       "step": "01",
@@ -158,8 +141,8 @@
     },
     {
       "num": "03",
-      "title": "Eine geteilte Werkstatt",
-      "text": "Sharemics heißt Sharemics, weil die Scheiben am Wochenende nicht uns gehören. Kurse und offene Termine sind kein Nebengeschäft, sondern der Grund für den Raum."
+      "title": "Offene Scheiben",
+      "text": "Am Wochenende stehen die Scheiben für dich bereit. Wer selbst einmal gedreht hat, schaut einen Becher danach mit anderen Augen an."
     }
   ]
 }
