@@ -6,20 +6,24 @@
 <title>Die Werkstatt — Sharemics in Leipzig-Plagwitz — Sharemics</title>
 <meta name="description" content="Sharemics ist Marle und Jonas. Wir drehen Steinzeug in einer alten Schlosserei am Karl-Heine-Kanal und teilen die Werkstatt am Wochenende mit Kursgästen.">
 <link rel="canonical" href="https://sharemics.de/werkstatt.html">
-<meta name="theme-color" content="#faf4ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14163a" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sharemics">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Die Werkstatt — Sharemics in Leipzig-Plagwitz — Sharemics">
 <meta property="og:description" content="Sharemics ist Marle und Jonas. Wir drehen Steinzeug in einer alten Schlosserei am Karl-Heine-Kanal und teilen die Werkstatt am Wochenende mit Kursgästen.">
 <meta property="og:url" content="https://sharemics.de/werkstatt.html">
+<meta property="og:image" content="https://sharemics.de/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bevan-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>
   // Theme vor dem ersten Frame setzen, damit nichts aufblitzt.
-  document.documentElement.classList.add("js");
   try {
     var stored = localStorage.getItem("sharemics-theme");
     var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -29,23 +33,63 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://sharemics.de/#werkstatt","name":"Sharemics","description":"Sharemics dreht handgemachte Gebrauchskeramik in kleinen Serien und gibt am Wochenende Töpferkurse in Leipzig-Plagwitz.","url":"https://sharemics.de","email":"hallo@sharemics.de","telephone":"+49 341 5512080","address":{"@type":"PostalAddress","streetAddress":"Kanalstraße 7","postalCode":"04229","addressLocality":"Leipzig","addressCountry":"DE"}}</script>
 </head>
 <body class="">
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="rauh" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="flor" x="-5%" y="-10%" width="110%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="8"/>
+    <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="plueschS" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="4" result="n"/>
+    <feMorphology in="SourceGraphic" operator="dilate" radius="0.2" result="fett"/>
+    <feDisplacementMap in="fett" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="flor"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="h0"/>
+    <feDisplacementMap in="h0" in2="n" scale="1.6" xChannelSelector="G" yChannelSelector="R" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="1.5" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting>
+    <feComposite in="flor" in2="d" operator="arithmetic" k1="0.72" k2="0.24" result="l0"/>
+    <feComposite in="l0" in2="flor" operator="in" result="licht"/>
+    <feSpecularLighting in="h" surfaceScale="1.5" specularConstant="0.3" specularExponent="10" lighting-color="#fff" result="g0"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+    <feComposite in="licht" in2="g0" operator="arithmetic" k2="1" k3="0.6" result="s0"/>
+    <feComposite in="s0" in2="flor" operator="in" result="form"/>
+    <feDropShadow in="form" dx="0" dy="1.1" stdDeviation="0.8" flood-color="#1b1e4b" flood-opacity="0.32"/>
+  </filter>
+  <filter id="plueschM" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.48" numOctaves="3" seed="4" result="n"/>
+    <feMorphology in="SourceGraphic" operator="dilate" radius="0.7" result="fett"/>
+    <feDisplacementMap in="fett" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="flor"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="h0"/>
+    <feDisplacementMap in="h0" in2="n" scale="3" xChannelSelector="G" yChannelSelector="R" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="3" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting>
+    <feComposite in="flor" in2="d" operator="arithmetic" k1="0.72" k2="0.24" result="l0"/>
+    <feComposite in="l0" in2="flor" operator="in" result="licht"/>
+    <feSpecularLighting in="h" surfaceScale="3" specularConstant="0.3" specularExponent="10" lighting-color="#fff" result="g0"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+    <feComposite in="licht" in2="g0" operator="arithmetic" k2="1" k3="0.6" result="s0"/>
+    <feComposite in="s0" in2="flor" operator="in" result="form"/>
+    <feDropShadow in="form" dx="0" dy="1.8" stdDeviation="1.4" flood-color="#1b1e4b" flood-opacity="0.32"/>
+  </filter>
+  <filter id="plueschL" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="3" seed="4" result="n"/>
+    <feMorphology in="SourceGraphic" operator="dilate" radius="1.6" result="fett"/>
+    <feDisplacementMap in="fett" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="flor"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="h0"/>
+    <feDisplacementMap in="h0" in2="n" scale="11" xChannelSelector="G" yChannelSelector="R" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="6" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting>
+    <feComposite in="flor" in2="d" operator="arithmetic" k1="0.72" k2="0.24" result="l0"/>
+    <feComposite in="l0" in2="flor" operator="in" result="licht"/>
+    <feSpecularLighting in="h" surfaceScale="6" specularConstant="0.3" specularExponent="10" lighting-color="#fff" result="g0"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+    <feComposite in="licht" in2="g0" operator="arithmetic" k2="1" k3="0.6" result="s0"/>
+    <feComposite in="s0" in2="flor" operator="in" result="form"/>
+    <feDropShadow in="form" dx="0" dy="3.6" stdDeviation="2.7" flood-color="#1b1e4b" flood-opacity="0.32"/>
+  </filter>
+</svg>
 
 <a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
-<div class="announcement">
-  <p>Kleine Serien · Wochenendkurse in Leipzig-Plagwitz · Abholung ohne Versandkosten</p>
-</div>
 <header class="site-header" id="siteHeader">
   <div class="shell header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false" class="mark">
-<circle cx="24" cy="24" r="22" class="mark-ring" fill="none" stroke-width="2"/>
-<path class="mark-key" d="M15 33V15h18v12H23v-6h6" fill="none" stroke-width="3" stroke-linecap="square"/>
-</svg></span>
-      <span class="brand-text">
-        <strong>Sharemics</strong>
-        <span>Keramik aus der alten Schlosserei</span>
-      </span>
-    </a>
+    <a class="brand" href="index.html" aria-label="Sharemics, Startseite"><span class="plush">S</span><span class="brand-rest">haremics</span></a>
     <nav class="site-nav" id="siteNav" aria-label="Hauptnavigation"><ul class="nav-list"><li><a href="shop.html">Shop</a></li><li><a href="kurse.html">Kurse</a></li><li><a href="werkstatt.html" aria-current="page">Werkstatt</a></li><li><a href="journal.html">Journal</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
     <div class="header-actions">
       <button class="icon-button" id="themeToggle" type="button" aria-pressed="false"
@@ -69,8 +113,7 @@
   <div class="shell">
     <div class="title-block">
       <div class="ornament-wash" data-ornament="meander" aria-hidden="true"></div>
-      <p class="eyebrow">Die Werkstatt</p>
-      <h1 class="h-page">Teilen, was niemand allein braucht.</h1>
+      <h1 class="h-page"><span class="plush">Teilen,</span><span class="print"> was niemand allein braucht.</span></h1>
     </div>
     <p class="lede">
       Ein Brennofen kostet so viel wie ein gebrauchtes Auto und steht die meiste Zeit still.
@@ -107,13 +150,7 @@
         <a class="button button-ghost" href="shop.html">Fertiges kaufen</a>
       </div>
     </div>
-    <div class="split-figure tone-sage" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true" focusable="false" class="vessel">
-<path class="v-line" d="M42 46C22 49 21 72 40 76" fill="none" stroke-width="6.5" stroke-linecap="round"/>
-<path class="v-body" d="M41 34c-2 12-6 20-10 30-4 10-4 22 0 30 4 8 14 12 29 12s25-4 29-12c4-8 4-20 0-30-4-10-8-18-10-30Z"/>
-<path class="v-glaze" d="M31.4 61.2C27.6 71 27.7 82.4 31.5 90c4.2 8 14.2 12 28.5 12s24.3-4 28.5-12c3.8-7.6 3.9-19 .1-28.8Z"/>
-<ellipse class="v-rim" cx="60" cy="34" rx="19" ry="5"/>
-<path class="v-line" d="M77 31c7-1 13 2 16 8" fill="none" stroke-width="4" stroke-linecap="round"/>
-</svg></div>
+    <div class="druckbild"><img src="assets/img/druck/tisch.webp" alt="Sechs frisch gedrehte Becher in einer Reihe auf der Werkbank, jeder anders geformt" width="1200" height="1067" loading="lazy"></div>
   </div>
 </section>
 
@@ -121,26 +158,22 @@
   <div class="shell">
     <div class="section-head">
       <div class="title-block">
-        <p class="eyebrow">Was uns wichtig ist</p>
-        <h2 class="h-section">Weniger, aber gut.</h2>
+        <h2 class="h-section"><span class="print">Weniger, aber </span><span class="plush">gut.</span></h2>
       </div>
     </div>
     <div class="grid-3">
       
-<article class="value-card reveal">
-  <p class="value-num">01</p>
+<article class="value-card">
   <h3>Kleine Serien</h3>
   <p>Wir drehen einen Nachmittag Becher, einen Nachmittag Teller. Nichts liegt auf Vorrat, nichts wird nachproduziert, nur weil es sich gut verkauft hat.</p>
 </article>
 
-<article class="value-card reveal">
-  <p class="value-num">02</p>
+<article class="value-card">
   <h3>Für den Alltag gemacht</h3>
   <p>Bei 1240 °C dicht gesintertes Steinzeug: spülmaschinen- und mikrowellenfest, unempfindlich gegen heißen Kaffee und kaltes Wasser.</p>
 </article>
 
-<article class="value-card reveal">
-  <p class="value-num">03</p>
+<article class="value-card">
   <h3>Eine geteilte Werkstatt</h3>
   <p>Sharemics heißt Sharemics, weil die Scheiben am Wochenende nicht uns gehören. Kurse und offene Termine sind kein Nebengeschäft, sondern der Grund für den Raum.</p>
 </article>
@@ -153,8 +186,7 @@
     <div class="section-head">
       <div class="title-block">
         <div class="ornament-wash" data-ornament="wave-scroll" aria-hidden="true"></div>
-        <p class="eyebrow">Vom Klumpen zum Lieblingsstück</p>
-        <h2 class="h-section">Vier ruhige Schritte.</h2>
+        <h2 class="h-section"><span class="plush">Vier</span><span class="print"> ruhige Schritte.</span></h2>
       </div>
       <p>
         Der ganze Weg dauert rund fünf Wochen. Die meiste Zeit davon passiert nichts —
@@ -163,27 +195,27 @@
     </div>
     <ol class="process-list">
       
-<li class="process-step reveal">
-  <p class="process-num">01</p>
-  <h3>Drehen</h3>
+<li class="process-step">
+  <svg viewBox="0 0 200 200" aria-hidden="true" class="print" style="background:#f7bd3b"><rect x="30" y="150" width="140" height="12" fill="#1b1e4b"/><path d="M52 150a48 48 0 0 1 96 0z" fill="#cf3a22"/></svg>
+  <h3><span class="plush">1</span>Drehen</h3>
   <p>Ein Klumpen Westerwälder Steinzeugton zentriert sich unter feuchten Händen. Die Form entsteht in einem Zug — was danach kommt, korrigiert nichts mehr.</p>
 </li>
 
-<li class="process-step reveal">
-  <p class="process-num">02</p>
-  <h3>Abdrehen</h3>
+<li class="process-step">
+  <svg viewBox="0 0 200 200" aria-hidden="true" class="print" style="background:#8ccbb0"><rect x="30" y="150" width="140" height="12" fill="#1b1e4b"/><rect x="62" y="62" width="76" height="88" fill="#cf3a22"/></svg>
+  <h3><span class="plush">2</span>Abdrehen</h3>
   <p>Lederhart wird der Fuß von unten ausgehöhlt, die Kante gebrochen, der Henkel angarniert. Hier entscheidet sich, wie ein Stück in der Hand liegt.</p>
 </li>
 
-<li class="process-step reveal">
-  <p class="process-num">03</p>
-  <h3>Glasieren</h3>
+<li class="process-step">
+  <svg viewBox="0 0 200 200" aria-hidden="true" class="print" style="background:#f6a9c0"><rect x="30" y="150" width="140" height="12" fill="#1b1e4b"/><rect x="62" y="62" width="76" height="88" fill="#cf3a22"/><path d="M62 52h76v50a12.7 12.7 0 0 1-25.3 0 12.7 12.7 0 0 1-25.4 0 12.7 12.7 0 0 1-25.3 0z" fill="#f8f5ee"/></svg>
+  <h3><span class="plush">3</span>Glasieren</h3>
   <p>Nach dem Schrühbrand tauchen wir. Unsere fünf Glasuren mischen wir selbst aus wenigen Rohstoffen — Hafermilch, Ofenrohr, Sandbraun, Kanalgrün, Morgenrot.</p>
 </li>
 
-<li class="process-step reveal">
-  <p class="process-num">04</p>
-  <h3>Brennen</h3>
+<li class="process-step">
+  <svg viewBox="0 0 200 200" aria-hidden="true" class="print" style="background:#2b45c4"><circle cx="100" cy="92" r="72" fill="#f7bd3b"/><rect x="30" y="150" width="140" height="12" fill="#f8f5ee"/><path d="M132 76h10a27 27 0 0 1 0 54h-10v-16h8a11 11 0 0 0 0-22h-8z" fill="#cf3a22"/><rect x="56" y="62" width="76" height="88" fill="#cf3a22"/><path d="M56 52h76v50a12.7 12.7 0 0 1-25.3 0 12.7 12.7 0 0 1-25.4 0 12.7 12.7 0 0 1-25.3 0z" fill="#f8f5ee"/></svg>
+  <h3><span class="plush">4</span>Brennen</h3>
   <p>1240 °C, achtzehn Stunden hoch, anderthalb Tage runter. Der Ton sintert dicht, die Glasur schmilzt ein. Erst beim Öffnen wissen wir, was es geworden ist.</p>
 </li>
     </ol>
@@ -192,11 +224,9 @@
 
 <section class="section-tight">
   <div class="shell">
-    <div class="ornament-band" data-ornament="vitruvian" aria-hidden="true" style="margin-bottom:2.5rem"></div>
     <div class="section-head">
       <div class="title-block">
-        <p class="eyebrow">Der Raum</p>
-        <h2 class="h-section">Alte Schlosserei, neuer Zweck.</h2>
+        <h2 class="h-section"><span class="print">Alte Schlosserei, </span><span class="plush">neuer</span><span class="print"> Zweck.</span></h2>
       </div>
     </div>
     <div class="grid-3">
@@ -222,7 +252,7 @@
 <section class="section-tight">
   <div class="shell">
     <div class="cta-band">
-      <h2>Schau vorbei, wenn du in Plagwitz bist.</h2>
+      <h2><span class="print">Schau vorbei, wenn du in </span><span class="plush">Plagwitz</span><span class="print"> bist.</span></h2>
       <p>
         Donnerstag und Freitag ab 14 Uhr, samstags ab 11 Uhr. Hofeingang, zweite Tür —
         meistens hört man die Scheiben schon von draußen.
@@ -238,36 +268,26 @@
 </main>
 
 <footer class="site-footer">
-  <div class="ornament-band" data-ornament="meander" aria-hidden="true"></div>
-  <div class="shell footer-inner">
-    <div class="footer-brand">
-      <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false" class="mark">
-<circle cx="24" cy="24" r="22" class="mark-ring" fill="none" stroke-width="2"/>
-<path class="mark-key" d="M15 33V15h18v12H23v-6h6" fill="none" stroke-width="3" stroke-linecap="square"/>
-</svg></span>
-      <p class="footer-claim">Handgedrehte Gebrauchskeramik aus der alten Schlosserei am Karl-Heine-Kanal. Kleine Serien, ruhige Glasuren und Wochenenden mit Ton an den Händen.</p>
-      <p class="footer-address">
-        Kanalstraße 7, 04229 Leipzig<br>
-        <a href="mailto:hallo@sharemics.de">hallo@sharemics.de</a><br>
-        <a href="tel:+493415512080">0341 55 12 08</a>
-      </p>
+  <div class="ornament-band ornament-gross" data-ornament="vitruvian" aria-hidden="true"></div>
+  <div class="footer-bahn bahn ink-tinte">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Sharemics, Startseite"><span class="plush">S</span><span class="brand-rest">haremics</span></a>
+        <p class="footer-claim">Handgedrehte Gebrauchskeramik aus der alten Schlosserei am Karl-Heine-Kanal. Kleine Serien und Wochenenden mit Ton an den Händen.</p>
+        <p>
+          Kanalstraße 7, 04229 Leipzig<br>
+          <a href="mailto:hallo@sharemics.de">hallo@sharemics.de</a><br>
+          <a href="tel:+493415512080">0341 55 12 08</a>
+        </p>
+      </div>
+      <nav class="footer-col" aria-label="Entdecken"><h2>Entdecken</h2><ul><li><a href="shop.html">Shop</a></li><li><a href="kurse.html">Wochenendkurse</a></li><li><a href="werkstatt.html">Werkstatt</a></li><li><a href="journal.html">Journal</a></li></ul></nav>
+      <nav class="footer-col" aria-label="Service"><h2>Service</h2><ul><li><a href="pflege.html">Pflege & Gebrauch</a></li><li><a href="versand.html">Versand & Abholung</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="widerruf.html">Widerrufsrecht</a></li></ul></nav>
+      <div class="footer-col"><h2>Offen</h2><dl class="footer-hours"><div><dt>Donnerstag & Freitag</dt><dd>14–18 Uhr</dd></div><div><dt>Samstag</dt><dd>11–16 Uhr</dd></div><div><dt>Kurstage</dt><dd>Samstag & Sonntag</dd></div></dl></div>
     </div>
-    <nav class="footer-col" aria-label="Entdecken">
-      <h2>Entdecken</h2>
-      <ul><li><a href="shop.html">Shop</a></li><li><a href="kurse.html">Wochenendkurse</a></li><li><a href="werkstatt.html">Werkstatt</a></li><li><a href="journal.html">Journal</a></li></ul>
-    </nav>
-    <nav class="footer-col" aria-label="Service">
-      <h2>Service</h2>
-      <ul><li><a href="pflege.html">Pflege & Gebrauch</a></li><li><a href="versand.html">Versand & Abholung</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="widerruf.html">Widerrufsrecht</a></li></ul>
-    </nav>
-    <div class="footer-col">
-      <h2>Offen</h2>
-      <dl class="footer-hours"><div><dt>Donnerstag & Freitag</dt><dd>14–18 Uhr</dd></div><div><dt>Samstag</dt><dd>11–16 Uhr</dd></div><div><dt>Kurstage</dt><dd>Samstag & Sonntag</dd></div></dl>
+    <div class="shell footer-bottom">
+      <p>© Sharemics · Marle Ostermann &amp; Jonas Reh GbR</p>
+      <ul class="footer-legal"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
     </div>
-  </div>
-  <div class="shell footer-bottom">
-    <p>© 2026 Sharemics · Marle Ostermann &amp; Jonas Reh GbR</p>
-    <ul class="footer-legal"><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul>
   </div>
 </footer>
 
@@ -275,7 +295,7 @@
 
 <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartHeading" aria-hidden="true" hidden>
   <div class="cart-head">
-    <h2 id="cartHeading">Dein Korb</h2>
+    <h2 id="cartHeading"><span class="print">Dein </span><span class="plush">Korb</span></h2>
     <button class="icon-button" id="cartClose" type="button" aria-label="Warenkorb schließen">
       <span class="close-icon" aria-hidden="true"></span>
     </button>
@@ -292,8 +312,7 @@
   <div class="dialog">
     <div class="dialog-head">
       <div>
-        <p class="eyebrow">Kursanfrage</p>
-        <h2 id="bookingHeading">Dein Platz an der Scheibe</h2>
+        <h2 id="bookingHeading"><span class="print">Dein </span><span class="plush">Platz</span><span class="print"> an der Scheibe</span></h2>
       </div>
       <button class="icon-button" id="bookingClose" type="button" aria-label="Dialog schließen">
         <span class="close-icon" aria-hidden="true"></span>

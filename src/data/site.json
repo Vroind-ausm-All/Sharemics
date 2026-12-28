@@ -14,49 +14,111 @@
     "phoneLabel": "0341 55 12 08"
   },
   "opening": [
-    ["Donnerstag & Freitag", "14–18 Uhr"],
-    ["Samstag", "11–16 Uhr"],
-    ["Kurstage", "Samstag & Sonntag"]
+    [
+      "Donnerstag & Freitag",
+      "14–18 Uhr"
+    ],
+    [
+      "Samstag",
+      "11–16 Uhr"
+    ],
+    [
+      "Kurstage",
+      "Samstag & Sonntag"
+    ]
   ],
   "nav": [
-    ["shop", "Shop", "shop.html"],
-    ["kurse", "Kurse", "kurse.html"],
-    ["werkstatt", "Werkstatt", "werkstatt.html"],
-    ["journal", "Journal", "journal.html"],
-    ["kontakt", "Kontakt", "kontakt.html"]
+    [
+      "shop",
+      "Shop",
+      "shop.html"
+    ],
+    [
+      "kurse",
+      "Kurse",
+      "kurse.html"
+    ],
+    [
+      "werkstatt",
+      "Werkstatt",
+      "werkstatt.html"
+    ],
+    [
+      "journal",
+      "Journal",
+      "journal.html"
+    ],
+    [
+      "kontakt",
+      "Kontakt",
+      "kontakt.html"
+    ]
   ],
   "footer": {
     "entdecken": [
-      ["Shop", "shop.html"],
-      ["Wochenendkurse", "kurse.html"],
-      ["Werkstatt", "werkstatt.html"],
-      ["Journal", "journal.html"]
+      [
+        "Shop",
+        "shop.html"
+      ],
+      [
+        "Wochenendkurse",
+        "kurse.html"
+      ],
+      [
+        "Werkstatt",
+        "werkstatt.html"
+      ],
+      [
+        "Journal",
+        "journal.html"
+      ]
     ],
     "service": [
-      ["Pflege & Gebrauch", "pflege.html"],
-      ["Versand & Abholung", "versand.html"],
-      ["Kontakt", "kontakt.html"],
-      ["Widerrufsrecht", "widerruf.html"]
+      [
+        "Pflege & Gebrauch",
+        "pflege.html"
+      ],
+      [
+        "Versand & Abholung",
+        "versand.html"
+      ],
+      [
+        "Kontakt",
+        "kontakt.html"
+      ],
+      [
+        "Widerrufsrecht",
+        "widerruf.html"
+      ]
     ],
     "rechtliches": [
-      ["Impressum", "impressum.html"],
-      ["Datenschutz", "datenschutz.html"],
-      ["AGB", "agb.html"]
+      [
+        "Impressum",
+        "impressum.html"
+      ],
+      [
+        "Datenschutz",
+        "datenschutz.html"
+      ],
+      [
+        "AGB",
+        "agb.html"
+      ]
     ]
   },
   "testimonials": [
     {
-      "quote": "Der Becher fühlt sich an, als wäre er schon immer in meiner Küche gewesen. Nach zwei Jahren täglichem Gebrauch sieht er aus wie am ersten Tag.",
+      "quote": "Der Becher fühlt sich an, als wäre er schon immer in meiner Küche gewesen.",
       "author": "Lea",
       "city": "Leipzig"
     },
     {
-      "quote": "Ruhig, unaufgeregt, genau die richtige Mischung aus Anleitung und Selbermachen. Ich bin mit drei Schalen und einem freien Kopf nach Hause gegangen.",
+      "quote": "Der Kurs war ruhig, unaufgeregt und genau die richtige Mischung aus Anleitung und Ausprobieren.",
       "author": "Nina",
       "city": "Halle"
     },
     {
-      "quote": "Keine zwei Schalen sind gleich — nebeneinander im Regal ergeben sie dadurch erst richtig ein Bild.",
+      "quote": "Keine zwei Schalen sind gleich — zusammen sehen sie dadurch erst richtig gut aus.",
       "author": "Paul",
       "city": "Berlin"
     }

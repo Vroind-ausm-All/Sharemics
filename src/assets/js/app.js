@@ -18,6 +18,9 @@
     maximumFractionDigits: 2,
   });
 
+  // Die Ein-Datei-Vorschau reicht hier eingebettete Bilder herein.
+  const asset = (path) => window.SHAREMICS_ASSETS?.[path] ?? path;
+
   const store = {
     get(key, fallback) {
       try {
@@ -103,7 +106,7 @@
     } catch {
       /* privater Modus */
     }
-    toast(next === "dark" ? "Abendbrand — dunkle Ansicht." : "Sonnenaufgang — helle Ansicht.");
+    toast(next === "dark" ? "Licht aus, Ofen an." : "Licht an.");
   });
 
   /* -------------------------------------------------------- 2 Navigation */
@@ -142,16 +145,8 @@
   const scrim = $("#scrim");
   const cartTrap = cartDrawer ? createTrap(cartDrawer) : null;
 
-  const vesselCache = new Map();
-  function vesselMarkup(name, tone) {
-    // Die Illustration steht bereits auf der Seite — einmal klonen genügt.
-    if (!vesselCache.has(name)) {
-      const source = document.querySelector(`.add-to-cart[data-vessel="${name}"]`);
-      const figure = source?.closest(".product-card")?.querySelector(".vessel");
-      vesselCache.set(name, figure ? figure.outerHTML : "");
-    }
-    return `<div class="cart-thumb tone-${tone}">${vesselCache.get(name)}</div>`;
-  }
+  const thumb = (line) =>
+    `<div class="cart-thumb ink-${line.ink ?? "rosa"}"><img src="${asset(`assets/img/produkte/${line.id}.webp`)}" alt=""></div>`;
 
   function cartCount() {
     return cart.reduce((sum, line) => sum + line.qty, 0);
@@ -176,14 +171,14 @@
       cartBody.innerHTML = `
         <div class="cart-empty">
           <p>Noch nichts drin.</p>
-          <p><a class="button button-ghost button-sm" href="shop.html">Zum Shop</a></p>
+          <p><a class="button button-primary button-sm" href="shop.html">Zum Shop</a></p>
         </div>`;
     } else {
       cartBody.innerHTML = cart
         .map(
           (line) => `
         <article class="cart-line" data-id="${line.id}">
-          ${vesselMarkup(line.vessel, line.tone)}
+          ${thumb(line)}
           <div>
             <h3>${line.name}</h3>
             <p>${money.format(line.price)} pro Stück</p>
@@ -242,10 +237,10 @@
   document.addEventListener("click", (event) => {
     const add = event.target.closest(".add-to-cart");
     if (!add) return;
-    const { id, name, price, vessel, tone } = add.dataset;
+    const { id, name, price, ink } = add.dataset;
     const line = cart.find((item) => item.id === id);
     if (line) line.qty += 1;
-    else cart.push({ id, name, price: Number(price), vessel, tone, qty: 1 });
+    else cart.push({ id, name, price: Number(price), ink, qty: 1 });
     renderCart();
     cartButton?.classList.add("is-bumped");
     setTimeout(() => cartButton?.classList.remove("is-bumped"), 420);
@@ -353,10 +348,12 @@
   if (calendarEl && courseDataEl) {
     const data = JSON.parse(courseDataEl.textContent);
     const formats = Object.fromEntries(data.formats.map((f) => [f.id, f]));
-    const dates = Object.fromEntries(data.dates.map((d) => [d.date, d]));
-    const sorted = data.dates.map((d) => d.date).sort();
-    const firstMonth = new Date(`${sorted[0]}T12:00:00`);
-    const lastMonth = new Date(`${sorted[sorted.length - 1]}T12:00:00`);
+    const now = new Date();
+    const upcoming = data.dates.filter((d) => new Date(`${d.date}T23:59:59`) >= now);
+    const dates = Object.fromEntries(upcoming.map((d) => [d.date, d]));
+    const sorted = upcoming.map((d) => d.date).sort();
+    const firstMonth = sorted.length ? new Date(`${sorted[0]}T12:00:00`) : now;
+    const lastMonth = sorted.length ? new Date(`${sorted[sorted.length - 1]}T12:00:00`) : now;
 
     let view = new Date(firstMonth.getFullYear(), firstMonth.getMonth(), 1);
     let selected = null;
@@ -376,12 +373,9 @@
     function renderPanel() {
       if (!panel) return;
       if (!selected) {
-        panel.innerHTML = `
-          <div class="slot">
-            <p class="eyebrow">Termin wählen</p>
-            <h3>Such dir links ein Wochenende aus.</h3>
-            <p>Markierte Tage haben noch freie Plätze. Sobald du einen auswählst, stehen hier Kurszeit, Level, Preis und die Zahl der freien Plätze.</p>
-          </div>`;
+        panel.innerHTML = sorted.length
+          ? `<div class="slot"><h3>Such dir ein Wochenende aus.</h3><p>Gelbe Tage haben noch freie Plätze. Nach dem Antippen stehen hier Kurszeit, Level und Preis.</p></div>`
+          : `<div class="slot"><h3>Neue Termine sind in Arbeit.</h3><p>Schreib uns kurz, dann melden wir uns, sobald der nächste Kurs feststeht.</p></div>`;
         return;
       }
       const entry = dates[selected];
@@ -397,11 +391,11 @@
             <span class="slot-seats">${entry.seats} ${entry.seats === 1 ? "Platz" : "Plätze"} frei</span>
           </div>
           <p>${format.text}</p>
-          <p class="pill-row" style="margin-top:.9rem">
+          <p class="pill-row">
             <span class="pill">${format.duration}</span><span class="pill">${format.level}</span>
           </p>
           <div class="slot-foot">
-            <p class="slot-price">${money.format(format.price)} <span style="font-size:.8rem">pro Person</span></p>
+            <p class="slot-price">${money.format(format.price)} <span>pro Person</span></p>
             <button class="button button-primary" type="button" id="openBooking">Platz anfragen</button>
           </div>
         </article>`;
@@ -618,22 +612,14 @@
     });
   });
 
-  /* ------------------------------------------------- 8 Einblenden & Rest */
+  /* ------------------------------------------------------- 8 Setzkasten */
 
-  const reveals = $$(".reveal");
-  if (reveals.length && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-    reveals.forEach((el) => observer.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("is-in"));
-  }
+  // Antippen wechselt einen Buchstaben zwischen Stempel und Plüsch.
+  $("#setzkasten")?.addEventListener("click", (event) => {
+    const tile = event.target.closest(".tile-letter");
+    if (!tile) return;
+    tile.classList.toggle("is-plush");
+    tile.classList.add("is-squish");
+    setTimeout(() => tile.classList.remove("is-squish"), 110);
+  });
 })();

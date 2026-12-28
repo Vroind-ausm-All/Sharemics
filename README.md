@@ -4,8 +4,8 @@ Website für ein Keramiklabel aus Leipzig-Plagwitz: Shop, Wochenendkurse mit
 Terminkalender, Journal und Werkstattseiten.
 
 Statisch erzeugt, ohne Framework und ohne eine einzige Abhängigkeit. Was am Ende
-ausgeliefert wird, sind HTML-Dateien, ein Stylesheet, eine JavaScript-Datei und
-ein paar Kilobyte SVG.
+ausgeliefert wird, sind HTML-Dateien, ein Stylesheet, eine JavaScript-Datei,
+Bilder und drei Schriften.
 
 ---
 
@@ -41,7 +41,7 @@ src/
   pages/*.html            je eine Seite, beginnend mit einem meta-Block
   assets/css/style.css    Design-System
   assets/js/app.js        Warenkorb, Kalender, Dialoge, Theme
-  assets/img/             Ornamente, Gefäß-Illustrationen, Favicon
+  assets/img/             Borten, Produkte, Drucke, Farbabrieb
 dist/                     Ergebnis des Builds (eingecheckt, damit Pages es findet)
 ```
 
@@ -62,49 +62,44 @@ Layout:
 Verfügbare Platzhalter im Seiteninhalt: `{{ productsAll }}`,
 `{{ productsFeatured }}`, `{{ courseCards }}`, `{{ courseIncludes }}`,
 `{{ journalCards }}`, `{{ testimonials }}`, `{{ processSteps }}`,
-`{{ valueCards }}`, `{{ contact.email }}` sowie `{{ svg_becher }}` und die
-übrigen Gefäße.
+`{{ valueCards }}`, `{{ heroTiles }}` und `{{ contact.email }}`.
 
 ### Inhalte pflegen
 
-Produkte, Kurstermine und Journalbeiträge stehen ausschließlich in
-`src/data/*.json`. Ein neues Produkt braucht `id`, `name`, `category`,
-`vessel` (Dateiname unter `assets/img/vessels/`), `tone`, `meta`, `price`,
-`stock` und `story` — danach erscheint es im Shop, in der Sortierung, im
-strukturierten Datensatz und im Warenkorb.
+Produkte, Kurstermine und Journalbeiträge stehen in `src/data/*.json`. Vergangene
+Kurstermine blendet der Kalender selbst aus.
 
-## Gestaltung
+## Gestaltung: der Stempelkasten
 
-**Farbe.** Zwei vollständige Paletten, „Sonnenaufgang" (hell) und „Abendbrand"
-(dunkel), als CSS-Variablen unter `:root` bzw. `:root[data-theme="dark"]`. Die
-Startansicht folgt `prefers-color-scheme`; die Auswahl über den Schalter im Kopf
-bleibt gespeichert. Ein Inline-Skript im `<head>` setzt das Theme vor dem ersten
-Frame, damit nichts aufblitzt.
+Drei Sprachen treffen in jeder Überschrift aufeinander, der Lauftext bleibt ruhig.
 
-**Ornamente.** Die vier Borten — Mäander, Anthemion, laufende Welle und
-vitruvianische Welle — werden von `tools/ornaments.py` erzeugt: der Mäander als
-exakte Rechteckspirale auf einem Zweierraster, die drei anderen aus
-logarithmischen Spiralen. Jede Kachel wird dreimal gezeichnet (bei −P, 0 und +P)
-und auf die Periode beschnitten, damit sie sich nahtlos wiederholt.
+| Sprache | Wofür | Wo im CSS |
+| --- | --- | --- |
+| **Handdruck** | Bevan, Farbabrieb, unruhige Kanten, Zweifarbdruck, Zierborten | `.print`, `.ink-*`, `[data-ornament]` |
+| **Baukasten** | Klötze und Grundformen, die sich zu Wörtern und Gefäßen fügen | `.setzkasten`, `.block`, `.form-*` |
+| **Plüsch** | Chango mit Flor, Licht und Schatten; Knöpfe wie Kissen | `.plush`, `.button-primary` |
 
-Im CSS liegen sie als `mask-image` und nicht als `background-image` — dadurch
-nehmen sie ihre Farbe aus dem Theme:
+**Plüschwort setzen.** In `h1` und `h2` wird `~Wort~` zum Plüschwort, der Rest wird
+gestempelt: `<h2 class="h-section">Weniger, aber ~gut.~</h2>`. Ein Plüschwort pro
+Überschrift genügt. Es bleibt echter Text, der Flor entsteht über SVG-Filter in
+`src/layouts/base.html` (`plueschS`, `plueschM`, `plueschL` für kleine bis große Grade).
 
-```html
-<div class="ornament-band" data-ornament="meander" aria-hidden="true"></div>
-```
+**Setzkasten.** Die Buchstaben, Fotos und Stücke der Startseite stehen als `HERO`
+in `build.mjs`. Antippen wechselt einen Buchstaben zwischen Stempel und Plüsch.
 
-Steuerbar über `--ornament-size`, `--ornament-color` und `--ornament-opacity`.
+**Farben.** Kobalt, Tomate, Dotter, Rosa, Seladon und Tinte. Papier und Schrift
+wechseln im Dunkelmodus, die Druckfarben bleiben gleich. `--grund` steuert, wie viel
+Papier durch den Abrieb scheint: 0 bei Motiven, 0.86 hinter Text.
 
-**Illustrationen statt Fotos.** Die Gefäße in `assets/img/vessels/` sind
-Inline-SVG und färben sich über `--vessel-body`, `--vessel-glaze` und
-`--vessel-rim` — die Glasurtöne `tone-sand`, `tone-clay`, `tone-ember`,
-`tone-mist` und `tone-sage` schalten sie um. Zusammen wiegen alle acht unter
-4 kB.
+**Bilder.** Stücke sind farbige Freisteller (`img/produkte/<id>.webp`), alles aus der
+Werkstatt ist Zweifarbdruck (`img/druck/`). Die Farbfassungen liegen in
+`bilder-original/`. Ein neues Produkt braucht einen Freisteller mit seiner `id` als
+Dateinamen sowie `ink`, `form` und `alt` in `products.json`.
 
-Sobald echte Produktfotos vorliegen, ersetzt ein `<img>` in `.product-figure`
-die Illustration; das Layout bleibt gleich. Bitte mit `loading="lazy"`,
-`width`/`height` und beschreibendem `alt`.
+**Zierborten.** `tools/ornaments.py` zeichnet die vier Vorlagen als nahtlose Kacheln.
+
+**Schriften** liegen im Projekt (`src/assets/fonts/`, SIL Open Font License). Es wird
+nichts von Google oder anderen Servern geladen.
 
 ## Formulare ohne Server
 
@@ -136,7 +131,8 @@ Animationen halten sich an `prefers-reduced-motion`.
 - [ ] `domain` in `src/data/site.json` setzen — daraus entstehen Canonical-URLs,
       Open-Graph-URLs und `sitemap.xml`.
 - [ ] Produktpreise, Bestände und Kurstermine prüfen.
-- [ ] Ein Vorschaubild ergänzen und als `og:image` im Layout eintragen.
+- [ ] KI-Beispielbilder durch Fotos der echten Stücke ersetzen, bevor verkauft wird.
+- [ ] Die drei Kundenstimmen in `site.json` durch echte, belegbare ersetzen oder löschen.
 - [ ] Hosting mit deutschem Serverstandort wählen und einen
       Auftragsverarbeitungsvertrag abschließen.
 

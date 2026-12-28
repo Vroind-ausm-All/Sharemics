@@ -34,6 +34,10 @@ const dataUri = (svg) =>
     .replace(/%2F/g, "/")
     .replace(/'/g, "%27");
 
+const MIME = { ".webp": "image/webp", ".woff2": "font/woff2", ".jpg": "image/jpeg" };
+const base64 = async (file) =>
+  `data:${MIME[path.extname(file)]};base64,${(await readFile(path.join(DIST, file))).toString("base64")}`;
+
 async function main() {
   const files = (await readdir(DIST)).filter((f) => f.endsWith(".html")).sort();
   const pages = new Map();
@@ -48,6 +52,10 @@ async function main() {
   for (const name of ["meander", "anthemion", "wave-scroll", "vitruvian"]) {
     const svg = await readFile(path.join(DIST, `assets/img/ornaments/${name}.svg`), "utf8");
     css = css.replaceAll(`url("../img/ornaments/${name}.svg")`, `url("${dataUri(svg)}")`);
+  }
+
+  for (const [, file] of css.matchAll(/url\("\.\.\/((?:fonts|img)\/[^"]+\.(?:woff2|webp))"\)/g)) {
+    css = css.replaceAll(`url("../${file}")`, `url("${await base64(`assets/${file}`)}")`);
   }
 
   const js = await readFile(path.join(DIST, "assets/js/app.js"), "utf8");
@@ -76,7 +84,6 @@ async function main() {
    über den Hash umgeschaltet. In dist/ sind es echte, getrennte Seiten. */
 (() => {
   const pages = document.querySelectorAll(".preview-page");
-  const links = document.querySelectorAll('a[href$=".html"]');
 
   function show(slug) {
     let found = false;
@@ -86,7 +93,6 @@ async function main() {
       if (match) {
         found = true;
         document.title = page.dataset.title;
-        page.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
       }
     });
     if (!found && slug !== "index") return show("index");
@@ -98,14 +104,16 @@ async function main() {
     window.scrollTo({ top: 0 });
   }
 
-  links.forEach((link) => {
-    link.addEventListener("click", (event) => {
+  document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href$=".html"]');
+      if (!link) return;
       event.preventDefault();
+      document.getElementById("cartClose")?.click();
       const slug = link.getAttribute("href").replace(/\\.html$/, "");
       history.replaceState(null, "", "#" + slug);
       show(slug);
       document.getElementById("siteNav")?.classList.remove("is-open");
-    });
+      document.getElementById("navToggle")?.setAttribute("aria-expanded", "false");
   });
 
   addEventListener("hashchange", () => show(location.hash.slice(1) || "index"));
@@ -114,8 +122,19 @@ async function main() {
 
   const head = between(index, "<head>", "</head>")
     .replace(/<link rel="stylesheet"[^>]*>/, `<style>\n${css}\n</style>`)
-    .replace(/<link rel="icon"[^>]*>/, "")
+    .replace(/<link rel="(?:icon|preload)"[^>]*>\n?/g, "")
     .replace(/<title>[^<]*<\/title>/, "<title>Sharemics — Vorschau</title>");
+
+  // Jedes Bild liegt einmal als data:-URI im Skript und wird beim Start eingesetzt.
+  const assets = {};
+  for (const dir of ["produkte", "druck"]) {
+    for (const file of await readdir(path.join(DIST, "assets/img", dir))) {
+      const key = `assets/img/${dir}/${file}`;
+      assets[key] = await base64(key);
+    }
+  }
+  const loader = `window.SHAREMICS_ASSETS=${JSON.stringify(assets)};
+document.querySelectorAll("img[data-src]").forEach((img) => { img.src = SHAREMICS_ASSETS[img.dataset.src]; });`;
 
   const html = `<!doctype html>
 <html lang="de">
@@ -126,10 +145,11 @@ ${head}
 <body>
 ${header}
 <main id="hauptinhalt">
-${sections.join("\n\n")}
+${sections.join("\n\n").replaceAll('src="assets/', 'data-src="assets/')}
 </main>
 ${chrome}
 <script>
+${loader}
 ${js}
 ${router}
 </script>

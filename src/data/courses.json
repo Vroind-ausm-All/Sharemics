@@ -38,17 +38,17 @@
     }
   ],
   "dates": [
-    { "date": "2026-09-12", "format": "einstieg", "seats": 4 },
-    { "date": "2026-09-19", "format": "wochenende", "seats": 2 },
-    { "date": "2026-09-26", "format": "glasur", "seats": 5 },
-    { "date": "2026-10-03", "format": "einstieg", "seats": 6 },
-    { "date": "2026-10-17", "format": "wochenende", "seats": 3 },
-    { "date": "2026-10-24", "format": "glasur", "seats": 4 },
-    { "date": "2026-11-07", "format": "einstieg", "seats": 5 },
-    { "date": "2026-11-21", "format": "winter", "seats": 6 },
-    { "date": "2026-11-28", "format": "wochenende", "seats": 4 },
-    { "date": "2026-12-05", "format": "winter", "seats": 6 },
-    { "date": "2026-12-12", "format": "einstieg", "seats": 2 }
+    { "date": "2027-01-16", "format": "einstieg", "seats": 4 },
+    { "date": "2027-01-23", "format": "wochenende", "seats": 2 },
+    { "date": "2027-01-30", "format": "winter", "seats": 5 },
+    { "date": "2027-02-06", "format": "einstieg", "seats": 6 },
+    { "date": "2027-02-13", "format": "glasur", "seats": 3 },
+    { "date": "2027-02-20", "format": "wochenende", "seats": 4 },
+    { "date": "2027-03-06", "format": "einstieg", "seats": 5 },
+    { "date": "2027-03-13", "format": "glasur", "seats": 4 },
+    { "date": "2027-03-20", "format": "wochenende", "seats": 3 },
+    { "date": "2027-04-10", "format": "einstieg", "seats": 6 },
+    { "date": "2027-04-17", "format": "glasur", "seats": 2 }
   ],
   "includes": [
     "10 kg Steinzeugton, Werkzeug und Schürze",

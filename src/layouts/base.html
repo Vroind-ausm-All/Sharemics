@@ -6,20 +6,24 @@
 <title>{{ title }} — Sharemics</title>
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ canonical }}">
-<meta name="theme-color" content="#faf4ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191411" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f5ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14163a" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sharemics">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{{ title }} — Sharemics">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site.domain }}/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bevan-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
 <script>
   // Theme vor dem ersten Frame setzen, damit nichts aufblitzt.
-  document.documentElement.classList.add("js");
   try {
     var stored = localStorage.getItem("sharemics-theme");
     var dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -29,6 +33,58 @@
 <script type="application/ld+json">{{ structuredData }}</script>
 </head>
 <body class="{{ bodyClass }}">
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="rauh" x="-3%" y="-3%" width="106%" height="106%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="flor" x="-5%" y="-10%" width="110%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="2" seed="8"/>
+    <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="plueschS" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="4" result="n"/>
+    <feMorphology in="SourceGraphic" operator="dilate" radius="0.2" result="fett"/>
+    <feDisplacementMap in="fett" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="flor"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="h0"/>
+    <feDisplacementMap in="h0" in2="n" scale="1.6" xChannelSelector="G" yChannelSelector="R" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="1.5" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting>
+    <feComposite in="flor" in2="d" operator="arithmetic" k1="0.72" k2="0.24" result="l0"/>
+    <feComposite in="l0" in2="flor" operator="in" result="licht"/>
+    <feSpecularLighting in="h" surfaceScale="1.5" specularConstant="0.3" specularExponent="10" lighting-color="#fff" result="g0"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+    <feComposite in="licht" in2="g0" operator="arithmetic" k2="1" k3="0.6" result="s0"/>
+    <feComposite in="s0" in2="flor" operator="in" result="form"/>
+    <feDropShadow in="form" dx="0" dy="1.1" stdDeviation="0.8" flood-color="#1b1e4b" flood-opacity="0.32"/>
+  </filter>
+  <filter id="plueschM" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.48" numOctaves="3" seed="4" result="n"/>
+    <feMorphology in="SourceGraphic" operator="dilate" radius="0.7" result="fett"/>
+    <feDisplacementMap in="fett" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="flor"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="h0"/>
+    <feDisplacementMap in="h0" in2="n" scale="3" xChannelSelector="G" yChannelSelector="R" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="3" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting>
+    <feComposite in="flor" in2="d" operator="arithmetic" k1="0.72" k2="0.24" result="l0"/>
+    <feComposite in="l0" in2="flor" operator="in" result="licht"/>
+    <feSpecularLighting in="h" surfaceScale="3" specularConstant="0.3" specularExponent="10" lighting-color="#fff" result="g0"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+    <feComposite in="licht" in2="g0" operator="arithmetic" k2="1" k3="0.6" result="s0"/>
+    <feComposite in="s0" in2="flor" operator="in" result="form"/>
+    <feDropShadow in="form" dx="0" dy="1.8" stdDeviation="1.4" flood-color="#1b1e4b" flood-opacity="0.32"/>
+  </filter>
+  <filter id="plueschL" x="-15%" y="-15%" width="130%" height="145%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.42" numOctaves="3" seed="4" result="n"/>
+    <feMorphology in="SourceGraphic" operator="dilate" radius="1.6" result="fett"/>
+    <feDisplacementMap in="fett" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" result="flor"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="h0"/>
+    <feDisplacementMap in="h0" in2="n" scale="11" xChannelSelector="G" yChannelSelector="R" result="h"/>
+    <feDiffuseLighting in="h" surfaceScale="6" diffuseConstant="1.2" lighting-color="#fff" result="d"><feDistantLight azimuth="240" elevation="55"/></feDiffuseLighting>
+    <feComposite in="flor" in2="d" operator="arithmetic" k1="0.72" k2="0.24" result="l0"/>
+    <feComposite in="l0" in2="flor" operator="in" result="licht"/>
+    <feSpecularLighting in="h" surfaceScale="6" specularConstant="0.3" specularExponent="10" lighting-color="#fff" result="g0"><feDistantLight azimuth="240" elevation="48"/></feSpecularLighting>
+    <feComposite in="licht" in2="g0" operator="arithmetic" k2="1" k3="0.6" result="s0"/>
+    <feComposite in="s0" in2="flor" operator="in" result="form"/>
+    <feDropShadow in="form" dx="0" dy="3.6" stdDeviation="2.7" flood-color="#1b1e4b" flood-opacity="0.32"/>
+  </filter>
+</svg>
 {{ header }}
 <main id="hauptinhalt">
 {{ content }}
@@ -39,7 +95,7 @@
 
 <aside class="cart-drawer" id="cartDrawer" aria-labelledby="cartHeading" aria-hidden="true" hidden>
   <div class="cart-head">
-    <h2 id="cartHeading">Dein Korb</h2>
+    <h2 id="cartHeading">Dein ~Korb~</h2>
     <button class="icon-button" id="cartClose" type="button" aria-label="Warenkorb schließen">
       <span class="close-icon" aria-hidden="true"></span>
     </button>
@@ -56,8 +112,7 @@
   <div class="dialog">
     <div class="dialog-head">
       <div>
-        <p class="eyebrow">Kursanfrage</p>
-        <h2 id="bookingHeading">Dein Platz an der Scheibe</h2>
+        <h2 id="bookingHeading">Dein ~Platz~ an der Scheibe</h2>
       </div>
       <button class="icon-button" id="bookingClose" type="button" aria-label="Dialog schließen">
         <span class="close-icon" aria-hidden="true"></span>
