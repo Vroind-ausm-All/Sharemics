@@ -176,15 +176,18 @@ function heroTiles() {
   }).join("\n");
 }
 
+const AUSSCHNITT = [[8, 10], [92, 24], [48, 72], [96, 88], [22, 96], [60, 4], [70, 62], [0, 60], [36, 28], [84, 50]];
+
 function productCard(product, index) {
   const badge = product.badge ? `<span class="product-badge">${esc(product.badge)}</span>` : "";
   const low =
     product.stock === 1 ? "Einzelstück, nur 1 da" : product.stock <= 3 ? `noch ${product.stock} Stück` : "";
-  const pos = `--ax:${(index * 173) % 460}px;--ay:${(index * 97) % 460}px`;
+  // Jeder Klotz zeigt einen anderen Ausschnitt desselben Musters
+  const [mx, my] = AUSSCHNITT[index % AUSSCHNITT.length];
+  const pos = `--ax:${(index * 173) % 460}px;--ay:${(index * 97) % 460}px;--mx:${mx}%;--my:${my}%`;
   return `
 <article class="product-card" data-category="${product.category}" data-price="${product.price}" data-name="${esc(product.name)}">
   <div class="product-figure bereich-shop druck-${product.druck}" style="${pos}">
-    <span class="form form-${product.form}"></span>
     <img src="assets/img/produkte/${product.id}.webp" alt="${esc(product.alt)}" width="600" height="600" loading="lazy">
     ${badge}
     ${marke}

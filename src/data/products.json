@@ -9,7 +9,6 @@
     "badge": "Neu aus dem Ofen",
     "stock": 9,
     "story": "Der Becher, mit dem alles angefangen hat. Innen die matte Hafermilch-Glasur, außen der nackte Ton, damit man sieht, woraus er ist.",
-    "form": "kreis",
     "alt": "Henkelloser Becher aus unglasiertem Ton mit heller Glasur innen",
     "druck": "hell"
   },
@@ -22,7 +21,6 @@
     "price": 24,
     "stock": 14,
     "story": "Klein, schwer, standfest. Die Wandung läuft nach oben dünn aus, damit der Rand nicht klobig auf der Lippe liegt.",
-    "form": "halb",
     "alt": "Kleine, breite Espressotasse in Bernstein mit winzigem Henkel",
     "druck": "raster"
   },
@@ -35,7 +33,6 @@
     "price": 36,
     "stock": 6,
     "story": "Unsere blaugraue Kanalglasur bricht an den Kanten auf und lässt den Scherben durchscheinen. Jeder Becher fällt ein wenig anders aus.",
-    "form": "treppe",
     "alt": "Blaugrauer Henkelbecher, an den Drehrillen scheint der Ton durch",
     "druck": "voll"
   },
@@ -49,7 +46,6 @@
     "badge": "Lieblingsstück",
     "stock": 7,
     "story": "Groß genug für Porridge, Pasta oder Suppe. Der weit ausgestellte Rand macht sie leichter, als sie aussieht.",
-    "form": "kreis",
     "alt": "Weit ausgestellte Schale, außen Ton, innen hell glasiert",
     "druck": "hell"
   },
@@ -62,7 +58,6 @@
     "price": 34,
     "stock": 11,
     "story": "Die kleine Schwester der Ufer — für Dips, Oliven, Salz oder das, was beim Kochen übrig bleibt.",
-    "form": "bogen",
     "alt": "Kleine runde Schale in mattem Salbeigrün",
     "druck": "voll"
   },
@@ -75,7 +70,6 @@
     "price": 42,
     "stock": 8,
     "story": "Flacher Speiseteller mit schmaler Fahne. Stapelbar, spülmaschinenfest, und der Fuß ist so abgedreht, dass er den Tisch nicht zerkratzt.",
-    "form": "halb",
     "alt": "Flacher heller Teller mit schmaler Tonkante",
     "druck": "raster"
   },
@@ -88,7 +82,6 @@
     "price": 74,
     "stock": 3,
     "story": "Von Hand aufgebaut statt gedreht, deshalb die leicht ovale Form. Für Brot, Käse oder alles, was in die Mitte des Tisches gehört.",
-    "form": "viertel",
     "alt": "Ovale, von Hand geformte Platte in Bernstein",
     "druck": "hell"
   },
@@ -102,7 +95,6 @@
     "badge": "Unikat",
     "stock": 1,
     "story": "Weiter Bauch, enger Hals: hält auch drei Zweige aufrecht. Die Welle unter der Schulter entsteht beim Hochziehen und bleibt sichtbar.",
-    "form": "bogen",
     "alt": "Bauchige blaugraue Vase mit umlaufender Welle an der Schulter",
     "druck": "voll"
   },
@@ -115,7 +107,6 @@
     "price": 72,
     "stock": 4,
     "story": "Wasser, Wein oder Wiesenblumen. Der Ausguss ist von Hand gezogen und tropft nicht — daran haben wir zwei Ofenrunden gearbeitet.",
-    "form": "kreis",
     "alt": "Salbeigrüner Krug mit gezogenem Ausguss und Henkel",
     "druck": "raster"
   },
@@ -128,7 +119,6 @@
     "price": 86,
     "stock": 2,
     "story": "Hoher, schmaler Hals, breiter Stand. Steht abends auf dem Tisch und morgens im Kühlschrank, ohne umzukippen.",
-    "form": "treppe",
     "alt": "Terrakottafarbene Karaffe mit schlankem Hals",
     "druck": "hell"
   }

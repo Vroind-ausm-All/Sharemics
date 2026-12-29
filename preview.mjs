@@ -54,9 +54,8 @@ async function main() {
 
   // Ornamente in das Stylesheet einbetten, damit keine Datei mehr fehlen kann.
   let css = await readFile(path.join(DIST, "assets/css/style.css"), "utf8");
-  for (const name of ["meander", "anthemion", "wave-scroll", "vitruvian"]) {
-    const svg = await readFile(path.join(DIST, `assets/img/ornaments/${name}.svg`), "utf8");
-    css = css.replaceAll(`url("../img/ornaments/${name}.svg")`, `url("${dataUri(svg)}")`);
+  for (const [, file] of css.matchAll(/url\("\.\.\/(img\/(?:ornaments|muster)\/[^"]+\.svg)"\)/g)) {
+    css = css.replaceAll(`url("../${file}")`, `url("${dataUri(await readFile(path.join(DIST, "assets", file), "utf8"))}")`);
   }
 
   for (const [, file] of css.matchAll(/url\("\.\.\/((?:fonts|img)\/[^"]+\.(?:woff2|webp))"\)/g)) {

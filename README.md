@@ -86,15 +86,18 @@ Das vollständige Regelblatt mit Fotoanleitung ist `intern/bildsprache.html`
    | kontakt | Rosa | keine |
 
    Der Bereich folgt aus `nav`; `"bereich"` im meta-Block überschreibt ihn.
-3. **Rosa und Plüsch gehören Shari:** ein Wort je Überschrift (`~Wort~`), der wichtigste
+3. **Ein Muster, immer riesig:** Gefäße von oben, erzeugt von `tools/muster.py`, je Bereich
+   ein Farbton, der von der Schriftfarbe weg tönt.
+4. **Überschriften rufen zu:** `class="plakat"`, höchstens vier Wörter, eine Aufforderung.
+5. **Rosa und Plüsch gehören Shari:** ein Wort je Überschrift (`~Wort~`), der wichtigste
    Knopf, das Maskottchen.
-4. **Das Maskottchen** (`{{ maskottchen }}`) steht einmal pro Seite.
-5. **Echte Farben hat nur, was man kaufen kann.** Werkstattfotos druckt `tools/drucke.sh`
+6. **Das Maskottchen** (`{{ maskottchen }}`) steht einmal pro Seite.
+7. **Echte Farben hat nur, was man kaufen kann.** Werkstattfotos druckt `tools/drucke.sh`
    aus `bilder-original/` in Tinte plus Bereichsfarbe. Von Menschen nur Hände.
-6. **Die Töpfermarke** (`{{ marke }}`) sitzt auf jedem Produktbild.
+8. **Die Töpfermarke** (`{{ marke }}`) sitzt auf jedem Produktbild.
 
 **Neues Stück:** Freisteller als `src/assets/img/produkte/<id>.webp` ablegen, Eintrag in
-`products.json` mit `druck` (voll, raster, hell), `form` und `alt`.
+`products.json` mit `druck` (voll, raster, hell) und `alt`.
 
 **Schriften** liegen in `src/assets/fonts/` (SIL Open Font License), nichts lädt von
 fremden Servern.

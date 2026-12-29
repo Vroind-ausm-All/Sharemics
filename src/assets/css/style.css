@@ -3,6 +3,7 @@
    Handdruck führt. Jeder Bereich druckt mit genau einer Farbe und einer Borte
    (.bereich-*). Rosa und Plüsch gehören Shari: Plüschwort, Knopf, Maskottchen.
    In echten Farben erscheint nur, was man kaufen kann.
+   Große Flächen tragen das eine Muster (Gefäße von oben), Überschriften sind Bilder.
    1 Tokens · 2 Basis · 3 Handdruck · 4 Plüsch · 5 Layout · 6 Kopf/Fuß
    7 Komponenten · 8 Seiten · 9 Overlays · 10 Responsive · 11 Motion/Print
    ========================================================================= */
@@ -146,11 +147,11 @@ p:last-child { margin-bottom: 0; }
 .tile { --grund: 0; }
 
 /* Bereiche: eine Farbe, eine Borte.  --b satt · --b-hell verdünnt · --b-tief als Schrift */
-.bereich-shop { --b: var(--tomate); --b-hell: #f4c6ba; --b-tief: var(--tomate); --b-auf: var(--weiss); --b-auf-soft: #fff1ec; --b-plush: #ffd3df; --b-kissen: var(--rosa); --b-knopf: var(--tinte); --borte: url("../img/ornaments/anthemion.svg"); }
-.bereich-kurse { --b: var(--kobalt); --b-hell: #bbc7f4; --b-tief: var(--kobalt); --b-auf: var(--weiss); --b-auf-soft: #e3e6fb; --b-plush: var(--rosa); --b-kissen: var(--rosa); --b-knopf: var(--tinte); --borte: url("../img/ornaments/vitruvian.svg"); }
-.bereich-werkstatt { --b: var(--seladon); --b-hell: #cdeadd; --b-tief: #1c664f; --borte: url("../img/ornaments/meander.svg"); }
-.bereich-journal { --b: var(--dotter); --b-hell: #fce2a6; --b-tief: #865600; --borte: url("../img/ornaments/wave-scroll.svg"); }
-.bereich-kontakt { --b: var(--rosa); --b-hell: #fbd6e1; --b-tief: var(--beere); }
+.bereich-shop { --muster: url("../img/muster/shop.svg"); --b: var(--tomate); --b-hell: #f4c6ba; --b-tief: var(--tomate); --b-auf: var(--weiss); --b-auf-soft: #fff1ec; --b-plush: #ffd3df; --b-kissen: var(--rosa); --b-knopf: var(--tinte); --borte: url("../img/ornaments/anthemion.svg"); }
+.bereich-kurse { --muster: url("../img/muster/kurse.svg"); --b: var(--kobalt); --b-hell: #bbc7f4; --b-tief: var(--kobalt); --b-auf: var(--weiss); --b-auf-soft: #e3e6fb; --b-plush: var(--rosa); --b-kissen: var(--rosa); --b-knopf: var(--tinte); --borte: url("../img/ornaments/vitruvian.svg"); }
+.bereich-werkstatt { --muster: url("../img/muster/werkstatt.svg"); --b: var(--seladon); --b-hell: #cdeadd; --b-tief: #1c664f; --borte: url("../img/ornaments/meander.svg"); }
+.bereich-journal { --muster: url("../img/muster/journal.svg"); --b: var(--dotter); --b-hell: #fce2a6; --b-tief: #865600; --borte: url("../img/ornaments/wave-scroll.svg"); }
+.bereich-kontakt { --muster: url("../img/muster/kontakt.svg"); --b: var(--rosa); --b-hell: #fbd6e1; --b-tief: var(--beere); }
 .bereich-werkstatt, .bereich-journal, .bereich-kontakt { --b-auf: var(--tinte); --b-auf-soft: #2e3160; --b-plush: var(--beere); --b-kissen: var(--beere); --b-knopf: var(--weiss); }
 [class*="bereich-"] { --b-text: var(--b-tief); }
 :root[data-theme="dark"] [class*="bereich-"] { --b-text: var(--b-hell); }
@@ -195,9 +196,23 @@ p:last-child { margin-bottom: 0; }
 .bahn, .page-header, .article-header { position: relative; isolation: isolate; }
 .bahn::before, [class*="bereich-"] .page-header::before, [class*="bereich-"] .article-header::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--farbe); --g: linear-gradient(rgb(0 0 0 / 0.88) 0 0); -webkit-mask: var(--abrieb) 0 0 / 620px, var(--g); mask: var(--abrieb) 0 0 / 620px, var(--g); }
 
+/* Das eine große Muster: Gefäße von oben. Immer angeschnitten, nie klein. */
+.bahn:not(.ink-tinte)::before, [class*="bereich-"] .page-header::before, [class*="bereich-"] .article-header::before {
+  background: var(--muster) var(--mx, 62%) var(--my, 30%) / clamp(760px, 86vw, 1500px) auto, var(--farbe);
+}
+.newsletter::before, .cta-band::before, .split-panel::before, .contact-card::before {
+  background: var(--muster) var(--mx, 100%) var(--my, 20%) / 900px auto content-box, var(--farbe) content-box;
+}
+.newsletter { --mx: 30%; --my: 70%; }
+
 /* Große Überschriften werden mit Abrieb gestempelt */
 .h-hero, .h-page, .h-section { line-height: 1.1; }
 .h-page { font-size: var(--step-5); }
+.plakat { font-size: clamp(3.3rem, 11.2vw, 10.5rem); line-height: 0.98; letter-spacing: -0.02em; transform: rotate(-2.5deg); transform-origin: 0 100%; }
+.plakat .plush { font-size: 1.24em; line-height: 0.95; filter: url("#plueschL"); transform: rotate(-1deg); }
+.plakat-klein { font-size: clamp(2.6rem, 7.4vw, 7rem); }
+.newsletter .plakat, .cta-band .plakat { font-size: clamp(2.5rem, 5.2vw, 4.9rem); }
+.newsletter .plakat .plush, .cta-band .plakat .plush { filter: url("#plueschM"); }
 .h-section { font-size: var(--step-4); }
 .print { --g: linear-gradient(rgb(0 0 0 / 0.62) 0 0); -webkit-mask: var(--abrieb) 90px 40px / 460px, var(--g); mask: var(--abrieb) 90px 40px / 460px, var(--g); }
 
@@ -296,8 +311,12 @@ p:last-child { margin-bottom: 0; }
 @keyframes atmen { 50% { transform: scale(1.015, 0.975); } }
 @keyframes blinzeln { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
 @keyframes huepfen { 30% { transform: scale(1.08, 0.86); } 65% { transform: translateY(-9px) scale(0.96, 1.05); } }
-.kopf { display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 19vw, 250px); gap: var(--space-l); align-items: end; }
-.kopf .maskottchen { margin-bottom: calc(var(--space-l) * -1 - 2%); }
+/* Der Zuruf läuft über die ganze Breite, damit Stücke und Kalender früh zu sehen sind */
+.kopf { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 14vw, 190px); gap: var(--space-s) var(--space-l); align-items: end; }
+.kopf > div, .kopf .title-block { display: contents; }
+.kopf h1 { grid-column: 1 / -1; font-size: clamp(3.1rem, 8vw, 7.2rem); text-wrap: wrap; }
+.kopf .lede { margin: var(--space-xs) 0 0; align-self: center; }
+.kopf .maskottchen { margin: -2.5rem 0 calc(var(--space-l) * -1 - 2%); }
 .umgekippt { width: 190px; margin: 0 auto var(--space-l); transform: rotate(82deg); }
 
 /* -------------------------------------------------------------- 5 Layout */
@@ -381,15 +400,8 @@ p:last-child { margin-bottom: 0; }
 .product-card { display: flex; flex-direction: column; }
 .product-figure { position: relative; isolation: isolate; aspect-ratio: 1; display: grid; place-items: end center; overflow: hidden; border-radius: var(--ecke); }
 .product-figure::before { content: ""; position: absolute; inset: 0; z-index: -2; padding: 3px; border-radius: var(--ecke); background: var(--farbe) content-box; filter: url("#rauh"); -webkit-mask: var(--abrieb) var(--ax, 0) var(--ay, 0) / 460px; mask: var(--abrieb) var(--ax, 0) var(--ay, 0) / 460px; }
-.form { position: absolute; z-index: -1; background: var(--form); -webkit-mask: var(--abrieb) 60px 120px / 460px; mask: var(--abrieb) 60px 120px / 460px; }
-.druck-voll { --form: var(--b-hell); }
-.druck-hell { --form: var(--b); }
-.druck-raster { --form: var(--weiss); }
-.form-kreis { width: 74%; aspect-ratio: 1; left: 13%; top: 12%; border-radius: 50%; }
-.form-bogen { width: 62%; height: 82%; left: 19%; bottom: 0; border-radius: 999px 999px 0 0; }
-.form-halb { width: 88%; height: 44%; left: 6%; bottom: 0; border-radius: 999px 999px 0 0; }
-.form-treppe { inset: 0; clip-path: polygon(0 100%, 0 70%, 34% 70%, 34% 46%, 67% 46%, 67% 22%, 100% 22%, 100% 100%); }
-.form-viertel { width: 86%; height: 86%; right: 0; bottom: 0; border-radius: 100% 0 0 0; }
+.product-figure.druck-voll::before { background: var(--muster) var(--mx) var(--my) / 760px auto content-box, var(--farbe) content-box; }
+.product-figure.druck-hell::before { background: url("../img/muster/shop-hell.svg") var(--mx) var(--my) / 760px auto content-box, var(--farbe) content-box; }
 .product-figure img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 15% 14% 9%; object-fit: contain; object-position: center bottom; filter: drop-shadow(9px 5px 0 rgba(27, 30, 75, 0.32)); transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); transform-origin: 50% 92%; }
 .product-card:hover .product-figure img { transform: rotate(-4deg) scale(1.05); }
 .product-badge { position: absolute; top: 12px; left: 12px; padding: 0.25rem 0.7rem; background: var(--tinte); color: var(--weiss); border-radius: 6px; font-size: var(--step--1); font-weight: 700; transform: rotate(-2deg); }
@@ -436,9 +448,11 @@ p:last-child { margin-bottom: 0; }
 .setzkasten { --zeile: clamp(52px, min(16.5vw, (100svh - 290px) / 3), 214px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: var(--zeile); gap: var(--fuge); }
 .tile { display: grid; place-items: center; min-width: 0; overflow: visible; }
 .tile-letter { cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-.glyph { font-size: calc(var(--zeile) * 0.72); line-height: 1; font-family: var(--font-print); color: var(--ink); transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1); -webkit-mask: var(--abrieb) var(--ay, 0) 70px / 460px; mask: var(--abrieb) var(--ay, 0) 70px / 460px; }
+.tile-letter:not(.is-plush) { overflow: clip; border-radius: var(--ecke); }
+.glyph { font-size: calc(var(--zeile) * 1.04); line-height: 1; font-family: var(--font-print); color: var(--ink); transition: transform 0.35s cubic-bezier(0.3, 1.9, 0.5, 1); -webkit-mask: var(--abrieb) var(--ay, 0) 70px / 460px; mask: var(--abrieb) var(--ay, 0) 70px / 460px; }
 .druck-hell .glyph { color: var(--b-tief); }
-.is-plush .glyph { font-family: var(--font-plush); color: var(--plush); filter: url("#plueschL"); -webkit-mask: none; mask: none; transform: rotate(var(--dreh, -4deg)); }
+.is-plush { z-index: 1; }
+.is-plush .glyph { font-size: calc(var(--zeile) * 0.86); font-family: var(--font-plush); color: var(--plush); filter: url("#plueschL"); -webkit-mask: none; mask: none; transform: rotate(var(--dreh, -4deg)); }
 .tile-letter:hover .glyph { transform: rotate(var(--dreh, -4deg)) scale(1.08); }
 .tile-letter:active .glyph, .tile-letter.is-squish .glyph { transform: scale(1.16, 0.8); transition-duration: 0.08s; }
 .tile-foto { overflow: hidden; border-radius: var(--ecke); }
@@ -573,7 +587,7 @@ button.day[aria-pressed="true"] { background: var(--rosa); color: var(--tinte); 
 .faq details[open] summary::after { content: "–"; }
 .faq details > :not(summary) { padding-bottom: var(--space-s); color: var(--ink-soft); }
 
-.page-header { padding-block: var(--space-xl) var(--space-l); overflow: visible; }
+.page-header { padding-block: var(--space-l) var(--space-l); overflow: visible; }
 .page-header .lede { margin-top: var(--space-l); }
 
 /* Schlussblöcke */
@@ -643,10 +657,11 @@ button.day[aria-pressed="true"] { background: var(--rosa); color: var(--tinte); 
   .cart-button { padding-inline: 0.55rem; }
   .cart-button > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .brand { font-size: 1.42rem; }
-  .kopf { grid-template-columns: 1fr; gap: var(--space-s); }
-  .kopf .maskottchen { width: 150px; justify-self: end; }
+  .kopf .maskottchen { grid-column: 2; width: 130px; margin-top: 0; }
+  .kopf .lede { grid-column: 1 / -1; }
   .tile-label { left: 4px; bottom: 4px; padding: 0.1rem 0.4rem; }
   .plush, .value-card .value-num { filter: url("#plueschS"); }
+  .plakat .plush { filter: url("#plueschM"); }
   .header-inner { gap: 0.5rem; }
   .field-row, .footer-inner { grid-template-columns: 1fr; }
   .product-grid { grid-template-columns: 1fr; }
@@ -661,7 +676,8 @@ button.day[aria-pressed="true"] { background: var(--rosa); color: var(--tinte); 
   button.day small { font-size: 0.65rem; }
   .cart-drawer { padding: var(--space-s); }
   .setzkasten { --zeile: clamp(52px, 17vw, 104px); }
-  .is-plush .glyph { filter: url("#plueschM"); }
+  .glyph { font-size: calc(var(--zeile) * 0.84); }
+  .is-plush .glyph { font-size: calc(var(--zeile) * 0.76); filter: url("#plueschM"); }
 }
 
 /* -------------------------------------------------------- 11 Motion & Druck */
